@@ -1,0 +1,55 @@
+services:
+  pulsegate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pulsegate-gateway
+    ports:
+      - "8081:8081"
+    environment:
+      PORT: "8081"
+      STATIC_DIR: "/app/frontend/dist"
+      DATABASE_URL: "postgres://pulsegate:pulsegate@postgres:5432/pulsegate?sslmode=disable"
+      REDIS_ADDR: "redis:6379"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: pulsegate-postgres
+    environment:
+      POSTGRES_USER: pulsegate
+      POSTGRES_PASSWORD: pulsegate
+      POSTGRES_DB: pulsegate
+    ports:
+      - "5432:5432"
+    volumes:
+      - pulsegate_pg_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulsegate -d pulsegate"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: pulsegate-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - pulsegate_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pulsegate_pg_data:
+  pulsegate_redis_data:

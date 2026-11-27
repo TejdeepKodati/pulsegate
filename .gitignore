@@ -1,0 +1,14 @@
+# Binaries & build outputs
+/pulsegate
+/pulsegate.exe
+frontend/dist/
+frontend/node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+.vercel

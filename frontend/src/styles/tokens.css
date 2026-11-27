@@ -1,0 +1,26 @@
+:root {
+  --bg-canvas: #111315;
+  --bg-rail: #16191D;
+  --bg-surface: #1C2026;
+  --bg-muted: #232830;
+  --border-subtle: #2B313B;
+  --border-strong: #3A4250;
+
+  --text-primary: #F3F4F6;
+  --text-muted: #9CA3AF;
+
+  --accent-primary: #F59E0B;
+  --accent-primary-hover: #D97706;
+  --accent-ink: #111315;
+
+  --status-ok: #10B981;
+  --status-warn: #FB923C;
+  --status-danger: #EF4444;
+
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sharp: 4px;
+  --rail-width: 236px;
+  --topbar-height: 56px;
+}
