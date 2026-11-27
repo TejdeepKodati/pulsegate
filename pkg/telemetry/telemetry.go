@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/balancer"
-	"github.com/TejdeepKodati/pulsegate/internal/breaker"
-	"github.com/TejdeepKodati/pulsegate/internal/limiter"
+	"github.com/TejdeepKodati/pulsegate/pkg/balancer"
+	"github.com/TejdeepKodati/pulsegate/pkg/breaker"
+	"github.com/TejdeepKodati/pulsegate/pkg/limiter"
 )
 
 // TraceRecord captures telemetry for a single routed or rate-limited request.

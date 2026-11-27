@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/breaker"
+	"github.com/TejdeepKodati/pulsegate/pkg/breaker"
 )
 
 func TestWeightedRoundRobinDistribution(t *testing.T) {

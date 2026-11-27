@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/TejdeepKodati/pulsegate/internal/proxy"
+	"github.com/TejdeepKodati/pulsegate/pkg/proxy"
 )
 
 var (

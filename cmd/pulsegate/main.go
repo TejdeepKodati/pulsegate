@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/balancer"
-	"github.com/TejdeepKodati/pulsegate/internal/proxy"
+	"github.com/TejdeepKodati/pulsegate/pkg/balancer"
+	"github.com/TejdeepKodati/pulsegate/pkg/proxy"
 )
 
 func main() {

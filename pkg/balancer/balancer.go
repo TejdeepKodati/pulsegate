@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/breaker"
+	"github.com/TejdeepKodati/pulsegate/pkg/breaker"
 )
 
 // Algorithm determines how eligible upstreams are chosen.

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/balancer"
-	"github.com/TejdeepKodati/pulsegate/internal/breaker"
-	"github.com/TejdeepKodati/pulsegate/internal/limiter"
-	"github.com/TejdeepKodati/pulsegate/internal/security"
+	"github.com/TejdeepKodati/pulsegate/pkg/balancer"
+	"github.com/TejdeepKodati/pulsegate/pkg/breaker"
+	"github.com/TejdeepKodati/pulsegate/pkg/limiter"
+	"github.com/TejdeepKodati/pulsegate/pkg/security"
 )
 
 func TestSimulateBurstRateLimitingAndStatelessHydration(t *testing.T) {

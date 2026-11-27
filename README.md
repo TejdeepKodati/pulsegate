@@ -4,23 +4,23 @@
 
 ## Architecture Overview
 
-PulseGate separates the low-latency data plane (`internal/*`) from presentation and deployment entrypoints (`cmd/pulsegate` for standalone/container execution and `api/index.go` for stateless serverless deployment):
+PulseGate separates the low-latency data plane (`pkg/*`) from presentation and deployment entrypoints (`cmd/pulsegate` for standalone/container execution and `api/index.go` for stateless serverless deployment):
 
 ```text
 Client Request
   │
-  ├─► Sharded Limiter (internal/limiter) ──[429 + Retry-After]──► Telemetry Ring
+  ├─► Sharded Limiter (pkg/limiter) ──[429 + Retry-After]──► Telemetry Ring
   │     • FNV-1a sharded Token Bucket or Sliding Window Log
   │
-  ├─► HMAC-SHA256 & Redaction (internal/security) ──[401 Replay/Sig]
+  ├─► HMAC-SHA256 & Redaction (pkg/security) ──[401 Replay/Sig]
   │     • X-Pulse-Signature + X-Pulse-Timestamp (±300s window)
   │
-  ├─► Balancer + Retry + Circuit Breaker (internal/balancer + internal/breaker)
+  ├─► Balancer + Retry + Circuit Breaker (pkg/balancer + pkg/breaker)
   │     • EWMA latency-aware scoring or Smooth Weighted Round-Robin
   │     • 3-state circuit breaker (CLOSED / OPEN / HALF_OPEN)
   │     • Bounded retries with exponential backoff + jitter
   │
-  └─► Telemetry & Alerting (internal/telemetry)
+  └─► Telemetry & Alerting (pkg/telemetry)
         • Lock-protected ring buffer, exact p50/p95/p99, /metrics Prometheus exposition
 ```
 
@@ -109,7 +109,7 @@ cd frontend && npm ci && npm run build
 
 ### Observed Benchmark Results (Windows `amd64`, AMD Ryzen 7 4800H)
 
-Command: `go test -bench=. -benchmem -run=^$ ./internal/...`
+Command: `go test -bench=. -benchmem -run=^$ ./pkg/...`
 
 | Benchmark | Iterations | Latency / Op | Bytes / Op | Allocs / Op |
 | :--- | ---: | ---: | ---: | ---: |

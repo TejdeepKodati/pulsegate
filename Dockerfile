@@ -11,7 +11,7 @@ FROM golang:1.22-alpine AS go-builder
 WORKDIR /app
 COPY go.mod ./
 COPY cmd/ ./cmd/
-COPY internal/ ./internal/
+COPY pkg/ ./pkg/
 COPY api/ ./api/
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /app/bin/pulsegate ./cmd/pulsegate
 

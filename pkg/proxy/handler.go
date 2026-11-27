@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/security"
+	"github.com/TejdeepKodati/pulsegate/pkg/security"
 )
 
 type hmacVerifyRequest struct {

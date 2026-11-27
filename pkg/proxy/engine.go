@@ -17,11 +17,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/TejdeepKodati/pulsegate/internal/balancer"
-	"github.com/TejdeepKodati/pulsegate/internal/breaker"
-	"github.com/TejdeepKodati/pulsegate/internal/limiter"
-	"github.com/TejdeepKodati/pulsegate/internal/security"
-	"github.com/TejdeepKodati/pulsegate/internal/telemetry"
+	"github.com/TejdeepKodati/pulsegate/pkg/balancer"
+	"github.com/TejdeepKodati/pulsegate/pkg/breaker"
+	"github.com/TejdeepKodati/pulsegate/pkg/limiter"
+	"github.com/TejdeepKodati/pulsegate/pkg/security"
+	"github.com/TejdeepKodati/pulsegate/pkg/telemetry"
 )
 
 const EngineVersion = "1.4.0"
